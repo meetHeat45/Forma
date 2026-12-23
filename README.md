@@ -1,34 +1,33 @@
-# Forma — Money Planner (GitHub Pages repair package)
+# Forma — Money Planner v9
 
-## Important: upload the contents of this folder to the repository root
+A privacy-first personal finance planner for GitHub Pages.
 
-After extracting this ZIP, upload these items directly into the root of your existing GitHub Pages repository:
+## Why this build is different
 
-- `index.html`
-- `css/`
-- `js/`
-- `assets/`
-- `manifest.json`
-- `sw.js`
-- `README.md`
-- `CHANGELOG.md`
+The application shell, CSS and JavaScript are embedded in `index.html`. This removes the separate stylesheet and script URLs that were not being applied in the previous deployment. The PWA manifest, service worker and icons remain separate because browsers require those files.
 
-Do **not** upload the enclosing folder `forma-money-planner-v8-repaired` as a nested folder. GitHub Pages must be able to find `index.html` at the published site root, and the stylesheet at `css/app.css`.
+## Deploy to GitHub Pages
 
-## Deploy
+1. Download and extract this ZIP.
+2. Open the extracted `forma-money-planner-v9` folder.
+3. Upload **the contents of that folder** to the root of your existing GitHub repository (not the enclosing folder).
+4. Commit the files and let GitHub Pages deploy.
+5. Open the same site URL while online and reload once. The v9 service worker will update the offline shell.
 
-1. Extract the ZIP.
-2. Open the extracted `forma-money-planner-v8-repaired` folder.
-3. Upload all its contents (not the folder itself) to the root of the same repository.
-4. Commit the changes and allow GitHub Pages to redeploy.
-5. Open the website and refresh. The service worker cache is versioned as v8 so the new app shell can replace the previous Forma cache.
+The repository root should contain `index.html`, `manifest.json`, `sw.js`, and the `assets/` folder. `app-style.css` is included as a readable design source; the deployed `index.html` already contains the CSS, so it does not need to be linked.
 
 ## Data safety
 
-This package retains the existing `forma_money_v5` localStorage key. Do not clear browser storage. Keep using the same published website origin to retain access to the browser-local data.
+- The existing localStorage key `forma_money_v5` is retained.
+- The existing v5 object structure and finance operations are retained.
+- No automatic storage clearing or data reset is performed.
+- Data remains local to this browser/device; there is no account or cloud sync.
+- Export a JSON backup from Settings before any deployment that changes your project.
 
-## If the page still appears unstyled
+## Included features
 
-Open the stylesheet URL directly by adding `/css/app.css` to the website's base URL. If it displays CSS source text, the file is being served. If it returns a 404, the `css` folder was not uploaded at the repository root or the repository's Pages publishing directory is configured differently.
+Overview, spending, transaction search/filter/sort/edit/delete, accounts, budgets, bills, savings goals, debts and repayments, reports, currency settings, light/dark mode, JSON backup/restore, CSV export, responsive mobile navigation, and offline PWA caching.
 
-This package has had JavaScript syntax, service-worker syntax, manifest parsing and ZIP integrity checks. A live Android browser test has not been performed.
+## Validation
+
+This package was checked for JavaScript syntax, service-worker syntax, manifest validity, HTML ID references, embedded CSS presence, relative PWA asset paths, and ZIP integrity. Browser/device interaction testing is not claimed; please verify on your Android device after deployment.

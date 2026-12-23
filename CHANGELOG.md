@@ -1,8 +1,8 @@
-# Forma — Money Planner
+# Forma v9 — Rebuild and deployment hardening
 
-## v8 — GitHub Pages stylesheet and deployment repair
-- Made the stylesheet and local asset references explicitly relative to the published app directory.
-- Added a stylesheet version query to reduce stale CSS reuse.
-- Bumped the service-worker cache to `forma-money-planner-v8` so the new app shell is installed.
-- Flattened the delivery ZIP so project files are directly at the archive root, avoiding accidental nested-folder uploads.
-- Preserved the existing application code and `forma_money_v5` storage key.
+- Rebuilt the deployment shell around a self-contained `index.html` with embedded CSS and application JavaScript.
+- Removed the runtime dependency on separate `css/app.css` and `js/app.js` paths, addressing the failure mode visible in the unstyled deployment screenshot.
+- Reworked the visual system with an editorial evergreen/linen palette, stronger hierarchy, quieter surfaces, responsive navigation and touch-first modals.
+- Added defensive `hidden` state to the modal so it cannot appear as an unstyled block before the app opens it.
+- Retained `forma_money_v5` and the existing finance data model and feature logic.
+- Updated the service worker cache to v9 and scoped cache cleanup to Forma-owned caches only.

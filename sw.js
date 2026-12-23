@@ -1,20 +1,21 @@
-const CACHE = 'forma-money-planner-v8';
 const CACHE_PREFIX = 'forma-money-planner-';
-const FILES = [
-  './',
-  './index.html',
-  './css/app.css',
-  './js/app.js',
-  './manifest.json',
-  './assets/icons/icon-192.png',
-  './assets/icons/icon-512.png',
-  './assets/og-preview.png'
+const CACHE_NAME = `${CACHE_PREFIX}v9`;
+const BASE = new URL('./', self.registration.scope);
+const APP_SHELL = [
+  new URL('./', BASE).href,
+  new URL('./index.html', BASE).href,
+  new URL('./manifest.json', BASE).href,
+  new URL('./assets/icons/icon-192.png', BASE).href,
+  new URL('./assets/icons/icon-512.png', BASE).href,
+  new URL('./assets/og-preview.png', BASE).href
 ];
 
 self.addEventListener('install', event => {
   event.waitUntil((async () => {
-    const cache = await caches.open(CACHE);
-    await cache.addAll(FILES);
+    const cache = await caches.open(CACHE_NAME);
+    await Promise.all(APP_SHELL.map(async url => {
+      try { const response = await fetch(url, { cache: 'reload' }); if (response.ok) await cache.put(url, response); } catch (_) {}
+    }));
     await self.skipWaiting();
   })());
 });
@@ -22,8 +23,7 @@ self.addEventListener('install', event => {
 self.addEventListener('activate', event => {
   event.waitUntil((async () => {
     const keys = await caches.keys();
-    // Only remove previous Forma caches; never delete unrelated apps' caches.
-    await Promise.all(keys.filter(key => key.startsWith(CACHE_PREFIX) && key !== CACHE).map(key => caches.delete(key)));
+    await Promise.all(keys.filter(key => key.startsWith(CACHE_PREFIX) && key !== CACHE_NAME).map(key => caches.delete(key)));
     await self.clients.claim();
   })());
 });
@@ -37,11 +37,11 @@ self.addEventListener('fetch', event => {
   if (request.mode === 'navigate') {
     event.respondWith((async () => {
       try {
-        const fresh = await fetch(request);
-        if (fresh.ok) (await caches.open(CACHE)).put('./index.html', fresh.clone());
-        return fresh;
+        const response = await fetch(request, { cache: 'no-store' });
+        if (response.ok) { const cache = await caches.open(CACHE_NAME); await cache.put(request, response.clone()); }
+        return response;
       } catch (_) {
-        return (await caches.match('./index.html')) || (await caches.match('./')) || Response.error();
+        return (await caches.match(request)) || (await caches.match(new URL('./index.html', BASE).href)) || Response.error();
       }
     })());
     return;
@@ -51,11 +51,9 @@ self.addEventListener('fetch', event => {
     const cached = await caches.match(request);
     if (cached) return cached;
     try {
-      const fresh = await fetch(request);
-      if (fresh.ok) (await caches.open(CACHE)).put(request, fresh.clone());
-      return fresh;
-    } catch (_) {
-      return Response.error();
-    }
+      const response = await fetch(request);
+      if (response.ok) (await caches.open(CACHE_NAME)).put(request, response.clone());
+      return response;
+    } catch (_) { return Response.error(); }
   })());
 });
