@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#f3f2ec" id="themeMeta">
+  <title>Forma — Money Planner</title>
+  <meta name="description" content="Forma is a private, offline-first personal money planner. Track income, expenses, transfers, budgets, bills, savings goals, and debts right in your browser.">
+  <meta property="og:title" content="Forma — Money Planner">
+  <meta property="og:description" content="A calm, private, interactive personal finance planner with Safe to Spend, budgets, bills, goals, and debt tracking.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/og-preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Forma Money Planner dashboard preview">
+  <meta name="twitter:image" content="assets/og-preview.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Forma — Money Planner">
+  <meta name="twitter:description" content="A calm, private, offline-first personal money planner.">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/png" href="./assets/icons/icon-192.png">
+  <link rel="apple-touch-icon" href="./assets/icons/icon-192.png">
+  <link rel="stylesheet" href="./css/app.css?v=8">
+</head>
+<body>
+  <a href="#view" class="skip-link">Skip to main content</a>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Sidebar">
+      <a class="brand" href="#overview" onclick="nav('overview');return false;">
+        <span class="brand-mark" aria-hidden="true">f.</span>
+        <span class="brand-name">forma<small>MONEY PLANNER</small></span>
+      </a>
+      <div class="nav-caption">WORKSPACE</div>
+      <nav class="side-nav" aria-label="Main navigation">
+        <button class="nav active" data-page="overview" type="button"><span class="nav-icon" data-icon="home" aria-hidden="true"></span>Overview</button>
+        <button class="nav" data-page="spending" type="button"><span class="nav-icon" data-icon="chart" aria-hidden="true"></span>Spending</button>
+        <button class="nav" data-page="budgets" type="button"><span class="nav-icon" data-icon="wallet" aria-hidden="true"></span>Budgets</button>
+        <button class="nav" data-page="bills" type="button"><span class="nav-icon" data-icon="receipt" aria-hidden="true"></span>Bills</button>
+        <button class="nav" data-page="goals" type="button"><span class="nav-icon" data-icon="target" aria-hidden="true"></span>Goals</button>
+        <button class="nav" data-page="debts" type="button"><span class="nav-icon" data-icon="arrow-down-left" aria-hidden="true"></span>Debts</button>
+        <button class="nav" data-page="reports" type="button"><span class="nav-icon" data-icon="chart-column" aria-hidden="true"></span>Reports</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="sidebar-note">
+          <span aria-hidden="true">✦</span>
+          <div><b>Private by design</b><small>All records stay in this browser.</small></div>
+        </div>
+        <button class="nav" data-page="settings" type="button"><span class="nav-icon" data-icon="settings" aria-hidden="true"></span>Settings</button>
+        <div class="workspace">
+          <div class="avatar" aria-hidden="true">F</div>
+          <div><b>My workspace</b><small id="dataBadge">Local storage</small></div>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <div class="mobile-brand"><span class="brand-mark" aria-hidden="true">f.</span> forma</div>
+        <div class="breadcrumb">MY FINANCES <span aria-hidden="true">/</span> <b id="crumb">Overview</b></div>
+        <div class="top-actions">
+          <span class="date-chip" id="dateChip"></span>
+          <button class="icon-button theme-button" id="themeBtn" type="button" aria-label="Switch to dark mode" title="Toggle light/dark mode"><span class="theme-glyph" data-icon="moon" aria-hidden="true"></span></button>
+          <button class="icon-button add-round" id="quickAddTop" type="button" aria-label="Add transaction" title="Add transaction">＋</button>
+        </div>
+      </header>
+
+      <section class="page-wrap">
+        <div class="page-heading">
+          <div>
+            <div class="eyebrow" id="overline">YOUR MONEY AT A GLANCE</div>
+            <h1 id="title">Good morning<span class="period">.</span></h1>
+            <p id="subtitle">Here’s what’s happening with your money today.</p>
+          </div>
+          <button class="button primary" id="addBtn" type="button">＋ Add transaction</button>
+        </div>
+        <div id="demoBanner"></div>
+        <div id="view" tabindex="-1" aria-live="polite" aria-atomic="false"></div>
+      </section>
+    </main>
+
+    <nav class="mobile-nav" aria-label="Mobile navigation">
+      <button class="nav active" data-page="overview" type="button"><span class="nav-icon" data-icon="home" aria-hidden="true"></span>Home</button>
+      <button class="nav" data-page="spending" type="button"><span class="nav-icon" data-icon="chart" aria-hidden="true"></span>Spend</button>
+      <button class="nav" data-page="budgets" type="button"><span class="nav-icon" data-icon="wallet" aria-hidden="true"></span>Budgets</button>
+      <button class="nav" data-page="goals" type="button"><span class="nav-icon" data-icon="target" aria-hidden="true"></span>Goals</button>
+      <button class="nav" data-page="settings" type="button"><span class="nav-icon" data-icon="more" aria-hidden="true"></span>More</button>
+    </nav>
+  </div>
+
+  <div class="overlay" id="overlay" aria-hidden="true">
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-describedby="modalEyebrow">
+      <div class="modal-head">
+        <div>
+          <div class="eyebrow" id="modalEyebrow">QUICK ACTION</div>
+          <h2 id="modalTitle">Add transaction</h2>
+        </div>
+        <button class="close-button" id="close" type="button" aria-label="Close dialog">×</button>
+      </div>
+      <div id="modalContent"></div>
+    </section>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"><span class="toast-icon" id="toastIcon" aria-hidden="true"></span><span id="toastMessage"></span></div><div class="celebration-layer" id="celebrationLayer" aria-hidden="true"></div>
+  <script src="js/app.js"></script>
+</body>
+</html>
