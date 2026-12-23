@@ -1,5 +1,5 @@
 const CACHE_PREFIX = 'forma-money-planner-';
-const CACHE_NAME = `${CACHE_PREFIX}v11-pwa-pathfix`;
+const CACHE_NAME = `${CACHE_PREFIX}v12-motion-refinement`;
 const BASE = new URL('./', self.registration.scope);
 const url = path => new URL(path, BASE).href;
 const APP_SHELL = [

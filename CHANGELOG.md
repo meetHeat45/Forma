@@ -7,3 +7,8 @@
 - Added offline fallback page and improved service-worker navigation fallback.
 - Updated service-worker cache version to `v10-pwa` so deployed clients receive the PWA shell update.
 - Kept the existing `forma_money_v5` application storage key unchanged.
+
+## v11 — Motion refinement
+- Added a consistent motion timing/easing system, animated navigation indicator, tactile press feedback, number pop feedback, subtle desktop pointer spotlight, and refined toast entrance.
+- Preserved the existing layout, finance data model, PWA scope, icons and local storage key.
+- Added reduced-motion handling.
