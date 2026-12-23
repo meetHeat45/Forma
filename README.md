@@ -43,3 +43,7 @@ Forma is configured as an installable Progressive Web App:
 - The in-app **Install app** control uses the browser's install prompt when supported. On iPhone/iPad, use Safari's Share menu → **Add to Home Screen**.
 
 PWA installation and service workers require HTTPS (GitHub Pages provides HTTPS) or localhost. Open the deployed site once while online, wait for the service worker to install, then use the browser's Install app / Add to Home screen option. Offline access is available after the first successful online load and cache installation.
+
+
+## GitHub Pages PWA path alignment
+This build places the manifest icons and Open Graph preview at the repository root, matching the current `Forma` repository layout. Upload the contents of this folder to the repository root (not the enclosing folder). The service worker cache is versioned `v11-pwa-pathfix`.

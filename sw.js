@@ -1,12 +1,12 @@
 const CACHE_PREFIX = 'forma-money-planner-';
-const CACHE_NAME = `${CACHE_PREFIX}v10-pwa`;
+const CACHE_NAME = `${CACHE_PREFIX}v11-pwa-pathfix`;
 const BASE = new URL('./', self.registration.scope);
 const url = path => new URL(path, BASE).href;
 const APP_SHELL = [
   url('./'), url('index.html'), url('offline.html'), url('manifest.json'),
-  url('assets/icons/icon-192.png'), url('assets/icons/icon-512.png'),
-  url('assets/icons/icon-192-maskable.png'), url('assets/icons/icon-512-maskable.png'),
-  url('assets/og-preview.png')
+  url('icon-192.png'), url('icon-512.png'),
+  url('icon-192-maskable.png'), url('icon-512-maskable.png'),
+  url('og-preview.png')
 ];
 
 self.addEventListener('install', event => {
@@ -16,7 +16,7 @@ self.addEventListener('install', event => {
       try {
         const response = await fetch(asset, { cache: 'reload' });
         if (response.ok) await cache.put(asset, response);
-      } catch (_) { /* Keep installation resilient if an optional asset is unavailable. */ }
+      } catch (_) { /* Optional asset failure must not prevent install. */ }
     }));
     await self.skipWaiting();
   })());
@@ -34,9 +34,7 @@ self.addEventListener('fetch', event => {
   const request = event.request;
   if (request.method !== 'GET') return;
   const requestURL = new URL(request.url);
-  if (requestURL.origin !== self.location.origin) return;
-  if (!requestURL.href.startsWith(BASE.href)) return;
-
+  if (requestURL.origin !== self.location.origin || !requestURL.href.startsWith(BASE.href)) return;
   if (request.mode === 'navigate') {
     event.respondWith((async () => {
       try {
@@ -53,14 +51,12 @@ self.addEventListener('fetch', event => {
     })());
     return;
   }
-
-  // Cache-first for the versioned app shell and same-origin static assets.
   event.respondWith((async () => {
     const cached = await caches.match(request);
     if (cached) return cached;
     try {
       const fresh = await fetch(request);
-      if (fresh.ok && requestURL.href.startsWith(BASE.href)) {
+      if (fresh.ok) {
         const cache = await caches.open(CACHE_NAME);
         await cache.put(request, fresh.clone());
       }
