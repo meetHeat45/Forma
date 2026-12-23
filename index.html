@@ -4,6 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#f3f2ec" id="themeMeta">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Forma">
   <title>Forma — Money Planner</title>
   <meta name="description" content="Forma is a private, offline-first personal money planner. Track income, expenses, transfers, budgets, bills, savings goals, and debts right in your browser.">
   <meta property="og:title" content="Forma — Money Planner">
@@ -19,7 +23,8 @@
   <meta name="twitter:description" content="A calm, private, offline-first personal money planner.">
   <link rel="manifest" href="./manifest.json">
   <link rel="icon" type="image/png" href="./assets/icons/icon-192.png">
-  <link rel="apple-touch-icon" href="./assets/icons/icon-192.png">
+  <link rel="apple-touch-icon" sizes="192x192" href="./assets/icons/icon-192.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="./assets/icons/icon-512.png">
   <style>
 /* FORMA v9 — self-contained editorial finance interface */
 :root {
@@ -341,6 +346,11 @@ input, select, textarea { min-width: 0; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
 }
 
+
+/* PWA install affordance */
+.install-app-button { min-height: 38px; padding: 0 13px; font-size: 12px; white-space: nowrap; }
+.install-app-button[hidden] { display: none !important; }
+@media (max-width: 640px) { .install-app-button { padding: 0 10px; min-height: 36px; } }
   </style>
 </head>
 <body>
@@ -1409,8 +1419,46 @@ document.getElementById('view').addEventListener('change', e => {
 
 render();
 hydrateIcons();
-if ('serviceWorker' in navigator) {
-  addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
+
+// Progressive Web App installation. The browser controls when installation is available.
+let deferredInstallPrompt = null;
+const installButton = document.getElementById('installBtn');
+const isStandalone = () => window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+if (installButton) {
+  if (!isStandalone()) installButton.hidden = false;
+  installButton.addEventListener('click', async () => {
+    if (deferredInstallPrompt) {
+      deferredInstallPrompt.prompt();
+      const choice = await deferredInstallPrompt.userChoice;
+      deferredInstallPrompt = null;
+      installButton.hidden = isStandalone();
+      if (choice.outcome === 'accepted') toast('Forma is being installed');
+      else toast('Installation cancelled');
+      return;
+    }
+    toast(/iphone|ipad|ipod/i.test(navigator.userAgent) ? 'To install: tap Share, then Add to Home Screen' : 'Use your browser menu and choose Install app or Add to Home screen');
+  });
+}
+window.addEventListener('beforeinstallprompt', event => {
+  event.preventDefault();
+  deferredInstallPrompt = event;
+  if (installButton && !isStandalone()) installButton.hidden = false;
+});
+window.addEventListener('appinstalled', () => {
+  deferredInstallPrompt = null;
+  if (installButton) installButton.hidden = true;
+  toast('Forma installed successfully');
+});
+window.matchMedia('(display-mode: standalone)').addEventListener?.('change', event => {
+  if (event.matches && installButton) installButton.hidden = true;
+});
+
+if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(error => {
+      console.warn('Forma offline support could not be enabled:', error);
+    });
+  });
 }
 
   </script>

@@ -31,3 +31,15 @@ Overview, spending, transaction search/filter/sort/edit/delete, accounts, budget
 ## Validation
 
 This package was checked for JavaScript syntax, service-worker syntax, manifest validity, HTML ID references, embedded CSS presence, relative PWA asset paths, and ZIP integrity. Browser/device interaction testing is not claimed; please verify on your Android device after deployment.
+
+## Install as an app (PWA)
+
+Forma is configured as an installable Progressive Web App:
+
+- `manifest.json` defines the app name, standalone display, theme colours, app icons, and shortcuts.
+- `sw.js` precaches the app shell and serves the saved app shell while offline.
+- `offline.html` provides a lightweight fallback if the app shell has not yet been cached.
+- Standard and maskable 192px/512px icons are included.
+- The in-app **Install app** control uses the browser's install prompt when supported. On iPhone/iPad, use Safari's Share menu → **Add to Home Screen**.
+
+PWA installation and service workers require HTTPS (GitHub Pages provides HTTPS) or localhost. Open the deployed site once while online, wait for the service worker to install, then use the browser's Install app / Add to Home screen option. Offline access is available after the first successful online load and cache installation.

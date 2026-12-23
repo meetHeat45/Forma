@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#f2f1ea">
+  <title>You're offline — Forma</title>
+  <style>
+    :root{color-scheme:light;--bg:#f2f1ea;--paper:#fffefa;--ink:#202923;--muted:#68736b;--green:#31523d}
+    *{box-sizing:border-box}body{margin:0;min-height:100svh;display:grid;place-items:center;padding:24px;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+    main{width:min(100%,440px);padding:32px;background:var(--paper);border:1px solid #e2e6dd;border-radius:22px;box-shadow:0 18px 50px #26352812}
+    .mark{width:48px;height:48px;display:grid;place-items:center;border-radius:15px;background:var(--green);color:#fff;font-weight:800;font-size:25px;margin-bottom:26px}
+    h1{font-size:clamp(27px,7vw,36px);line-height:1.12;letter-spacing:-.04em;margin:0 0 12px}p{color:var(--muted);margin:0 0 24px}
+    button{border:0;border-radius:11px;padding:12px 18px;background:var(--green);color:white;font:inherit;font-weight:650;cursor:pointer}button:focus-visible{outline:3px solid #78947b;outline-offset:3px}
+    @media(prefers-reduced-motion:no-preference){main{animation:arrive .45s cubic-bezier(.2,.8,.2,1) both}@keyframes arrive{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}}
+  </style>
+</head>
+<body><main><div class="mark" aria-hidden="true">f.</div><h1>You're offline right now.</h1><p>Forma couldn't reach the network. If you've opened the planner on this device before, try returning to it. Your locally saved records remain in this browser.</p><button type="button" onclick="location.reload()">Try again</button></main></body>
+</html>

@@ -1,8 +1,9 @@
-# Forma v9 — Rebuild and deployment hardening
+# Forma — Changelog
 
-- Rebuilt the deployment shell around a self-contained `index.html` with embedded CSS and application JavaScript.
-- Removed the runtime dependency on separate `css/app.css` and `js/app.js` paths, addressing the failure mode visible in the unstyled deployment screenshot.
-- Reworked the visual system with an editorial evergreen/linen palette, stronger hierarchy, quieter surfaces, responsive navigation and touch-first modals.
-- Added defensive `hidden` state to the modal so it cannot appear as an unstyled block before the app opens it.
-- Retained `forma_money_v5` and the existing finance data model and feature logic.
-- Updated the service worker cache to v9 and scoped cache cleanup to Forma-owned caches only.
+## v9 PWA completion
+- Expanded the web app manifest with app identity, standalone display, orientation, categories, and shortcuts.
+- Added standard and maskable app icons at 192px and 512px.
+- Added install affordance with native browser prompt support and iOS Add to Home Screen guidance.
+- Added offline fallback page and improved service-worker navigation fallback.
+- Updated service-worker cache version to `v10-pwa` so deployed clients receive the PWA shell update.
+- Kept the existing `forma_money_v5` application storage key unchanged.
